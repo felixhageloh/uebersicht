@@ -3,6 +3,15 @@
 
 For general info check out the [Übersicht website.](http://tracesof.net/uebersicht)
 
+### Converting existing Rainmeter skins
+
+If you are coming from Rainmeter, [rainloader](https://github.com/sturdymushroom/rainloader) is a community CLI that converts Rainmeter skins (`.ini`) into Übersicht `.jsx` widgets — it maps measures (clock, CPU, RAM/SWAP, disks) to macOS shell commands, resolves Rainmeter's relative meter positioning, and warns about meters it cannot translate (e.g. Windows-only plugins or `WebParser` measures).
+
+```bash
+pipx install git+https://github.com/sturdymushroom/rainloader
+rainloader convert ~/Skins/illustro/Clock/Clock.ini --out ~/widgets
+```
+
 ## Writing Widgets
 
 In essence, widgets are JavaScript modules that expose a few key properties and methods. They need to be defined in a single file with a `.jsx` extension for Übersicht to pick them up. Previously, widgets could be written in CoffeeScript and are still supported. Check [the old documentation](ClassicWidgets.md) for details. Übersicht will listen to file changes inside your widget directory, so you can edit widgets and see the result live.
